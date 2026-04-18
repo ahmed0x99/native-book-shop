@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Library Website Application Flow</title>
+  <desc id="desc">Diagram showing public pages, form handlers, shared core, database tables, and admin pages for the library website.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f6f4ef; }
+      .panel { fill: #fffdf8; stroke: #d8cfc2; stroke-width: 2; rx: 26; ry: 26; }
+      .card { fill: #ffffff; stroke: #d8cfc2; stroke-width: 2; rx: 18; ry: 18; }
+      .title { font: 700 34px "Arial", sans-serif; fill: #243447; }
+      .subtitle { font: 600 20px "Arial", sans-serif; fill: #6a7683; }
+      .section { font: 700 24px "Arial", sans-serif; fill: #243447; }
+      .label { font: 700 18px "Arial", sans-serif; fill: #243447; }
+      .copy { font: 400 15px "Arial", sans-serif; fill: #5d6772; }
+      .pill-public { fill: #d9efe5; }
+      .pill-core { fill: #e6ecf8; }
+      .pill-db { fill: #f5e8d5; }
+      .pill-admin { fill: #f1dce5; }
+      .pill-text { font: 700 14px "Arial", sans-serif; fill: #243447; }
+      .line-public { stroke: #5ca37b; }
+      .line-core { stroke: #6d87b8; }
+      .line-db { stroke: #b4893b; }
+      .line-admin { stroke: #af6f8a; }
+      .line { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#5ca37b"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#6d87b8"/>
+    </marker>
+    <marker id="arrowGold" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#b4893b"/>
+    </marker>
+    <marker id="arrowRose" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#af6f8a"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1600" height="1120"/>
+  <text x="76" y="72" class="title">Library Website Application Flow</text>
+  <text x="76" y="108" class="subtitle">Public browsing, form submissions, shared PHP core, admin workflows, and database data flow</text>
+
+  <rect x="60" y="150" width="480" height="860" class="panel"/>
+  <rect x="560" y="150" width="480" height="860" class="panel"/>
+  <rect x="1060" y="150" width="480" height="860" class="panel"/>
+
+  <text x="88" y="196" class="section">Public Side</text>
+  <rect x="88" y="214" width="112" height="28" rx="14" class="pill-public"/><text x="111" y="233" class="pill-text">USER FLOW</text>
+
+  <text x="588" y="196" class="section">Shared Core + Data</text>
+  <rect x="588" y="214" width="128" height="28" rx="14" class="pill-core"/><text x="621" y="233" class="pill-text">PHP CORE</text>
+
+  <text x="1088" y="196" class="section">Admin Side</text>
+  <rect x="1088" y="214" width="128" height="28" rx="14" class="pill-admin"/><text x="1125" y="233" class="pill-text">STAFF FLOW</text>
+
+  <rect x="88" y="270" width="420" height="112" class="card"/>
+  <text x="110" y="306" class="label">index.php</text>
+  <text x="110" y="334" class="copy">Home page with latest books, faculty preview,</text>
+  <text x="110" y="356" class="copy">distinguished projects, and success story preview.</text>
+
+  <rect x="88" y="410" width="420" height="100" class="card"/>
+  <text x="110" y="446" class="label">search.php</text>
+  <text x="110" y="474" class="copy">JSON endpoint for book keyword filters, author,</text>
+  <text x="110" y="496" class="copy">subject, material type, year, and pagination.</text>
+
+  <rect x="88" y="540" width="420" height="132" class="card"/>
+  <text x="110" y="576" class="label">Faculty Pages</text>
+  <text x="110" y="604" class="copy">Faculty Members.php</text>
+  <text x="110" y="626" class="copy">faculty_profile.php?id=...</text>
+  <text x="110" y="648" class="copy">faculty_publications.php?id=...</text>
+
+  <rect x="88" y="700" width="420" height="152" class="card"/>
+  <text x="110" y="736" class="label">Projects Pages</text>
+  <text x="110" y="764" class="copy">projects.php for batch browsing, distinguished cards,</text>
+  <text x="110" y="786" class="copy">success story form, and project feed loading.</text>
+  <text x="110" y="808" class="copy">project_details.php?id=... for supervisor, gallery,</text>
+  <text x="110" y="830" class="copy">team members, report link, and external project URL.</text>
+
+  <rect x="88" y="880" width="420" height="104" class="card"/>
+  <text x="110" y="916" class="label">Forms</text>
+  <text x="110" y="944" class="copy">Volunteer.php -> volunteer.php</text>
+  <text x="110" y="966" class="copy">contact.php / public/contact.php -> mail + DB save</text>
+
+  <rect x="588" y="270" width="420" height="112" class="card"/>
+  <text x="610" y="306" class="label">includes/helpers.php</text>
+  <text x="610" y="334" class="copy">Shared sanitizing, redirects, JSON output, query helpers,</text>
+  <text x="610" y="356" class="copy">faculty/project lookup functions, and feed helpers.</text>
+
+  <rect x="588" y="410" width="420" height="96" class="card"/>
+  <text x="610" y="446" class="label">includes/db.php</text>
+  <text x="610" y="474" class="copy">Shared mysqli connection to library_db using utf8mb4.</text>
+
+  <rect x="588" y="536" width="420" height="112" class="card"/>
+  <text x="610" y="572" class="label">includes/mailer.php + includes/config.php</text>
+  <text x="610" y="600" class="copy">PHPMailer setup, SMTP/local transport selection,</text>
+  <text x="610" y="622" class="copy">admin recipient lookup, and send attempt results.</text>
+
+  <rect x="588" y="678" width="420" height="300" class="card"/>
+  <text x="610" y="714" class="label">Database Tables</text>
+  <text x="610" y="742" class="copy">books</text>
+  <text x="610" y="764" class="copy">faculty_members</text>
+  <text x="610" y="786" class="copy">publications</text>
+  <text x="610" y="808" class="copy">graduation_projects</text>
+  <text x="610" y="830" class="copy">project_images</text>
+  <text x="610" y="852" class="copy">project_team_members</text>
+  <text x="610" y="874" class="copy">volunteer_applications</text>
+  <text x="610" y="896" class="copy">success_stories</text>
+  <text x="610" y="918" class="copy">contact_messages</text>
+  <text x="610" y="950" class="copy">All public pages and admin CRUD read or write here.</text>
+
+  <rect x="1088" y="270" width="420" height="98" class="card"/>
+  <text x="1110" y="306" class="label">admin/login.php</text>
+  <text x="1110" y="334" class="copy">Session login gateway for protected admin pages.</text>
+
+  <rect x="1088" y="396" width="420" height="98" class="card"/>
+  <text x="1110" y="432" class="label">admin/dashboard.php</text>
+  <text x="1110" y="460" class="copy">Counts books, faculty, projects, stories, messages,</text>
+  <text x="1110" y="482" class="copy">publications, and volunteer submissions.</text>
+
+  <rect x="1088" y="522" width="420" height="116" class="card"/>
+  <text x="1110" y="558" class="label">Catalog + Faculty Management</text>
+  <text x="1110" y="586" class="copy">admin/books.php</text>
+  <text x="1110" y="608" class="copy">admin/faculty.php</text>
+  <text x="1110" y="630" class="copy">admin/publications.php</text>
+
+  <rect x="1088" y="666" width="420" height="130" class="card"/>
+  <text x="1110" y="702" class="label">Project Management</text>
+  <text x="1110" y="730" class="copy">admin/projects.php for project CRUD, supervisor link,</text>
+  <text x="1110" y="752" class="copy">short description, details, team members, report URL.</text>
+  <text x="1110" y="774" class="copy">admin/project_images.php for gallery image CRUD.</text>
+
+  <rect x="1088" y="824" width="420" height="160" class="card"/>
+  <text x="1110" y="860" class="label">Submission Review</text>
+  <text x="1110" y="888" class="copy">admin/volunteers.php approves or rejects volunteer requests.</text>
+  <text x="1110" y="910" class="copy">admin/stories.php approves or rejects alumni stories.</text>
+  <text x="1110" y="932" class="copy">Contact form rows are stored in contact_messages and can</text>
+  <text x="1110" y="954" class="copy">be inspected directly in the database during testing.</text>
+
+  <path d="M508 326 C548 326, 548 326, 588 326" class="line line-public" marker-end="url(#arrowGreen)"/>
+  <path d="M508 460 C548 460, 548 460, 588 460" class="line line-public" marker-end="url(#arrowGreen)"/>
+  <path d="M508 606 C548 606, 548 606, 588 606" class="line line-public" marker-end="url(#arrowGreen)"/>
+  <path d="M508 778 C548 778, 548 778, 588 778" class="line line-public" marker-end="url(#arrowGreen)"/>
+  <path d="M508 930 C548 930, 548 930, 588 930" class="line line-public" marker-end="url(#arrowGreen)"/>
+
+  <path d="M1008 326 C1048 326, 1048 326, 1088 326" class="line line-admin" marker-end="url(#arrowRose)"/>
+  <path d="M1008 460 C1048 460, 1048 460, 1088 460" class="line line-admin" marker-end="url(#arrowRose)"/>
+  <path d="M1008 590 C1048 590, 1048 590, 1088 590" class="line line-admin" marker-end="url(#arrowRose)"/>
+  <path d="M1008 742 C1048 742, 1048 742, 1088 742" class="line line-admin" marker-end="url(#arrowRose)"/>
+  <path d="M1008 904 C1048 904, 1048 904, 1088 904" class="line line-admin" marker-end="url(#arrowRose)"/>
+
+  <path d="M798 382 C798 396, 798 396, 798 410" class="line line-core" marker-end="url(#arrowBlue)"/>
+  <path d="M798 506 C798 520, 798 520, 798 536" class="line line-core" marker-end="url(#arrowBlue)"/>
+  <path d="M798 648 C798 662, 798 662, 798 678" class="line line-db" marker-end="url(#arrowGold)"/>
+
+  <text x="76" y="1070" class="copy">File: docs/app-flow-diagram.svg</text>
+</svg>
